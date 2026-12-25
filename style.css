@@ -1,0 +1,45 @@
+/* Uygulamanın "Gün" ve "Köz" temalarının renkleri. */
+:root {
+  color-scheme: light dark;
+  --bg: #fbf7f2; --surface: #f1e9e0; --line: #d3c4b5; --text: #1e1410; --soft: #67564b; --link: #b2360a;
+  --main: #ff5b22; --on-main: #1b0d07;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #15100e; --surface: #2a211d; --line: #46382f; --text: #f8f3ef; --soft: #bcaaa0; --link: #ff7a4a; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 system-ui, -apple-system, sans-serif; overflow-wrap: anywhere; }
+header, nav, main { max-width: 44rem; margin-inline: auto; padding-inline: 1.125rem; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1rem; }
+a { color: var(--link); text-underline-offset: .18em; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--main); outline-offset: 3px; border-radius: .4rem; }
+.brand { display: flex; align-items: center; gap: .6rem; color: var(--text); font-size: 1.25rem; font-weight: 750; text-decoration: none; }
+.brand img { border-radius: .55rem; display: block; }
+.langs { position: relative; }
+.langs summary { cursor: pointer; padding: .5rem .9rem; border-radius: 99rem; background: var(--surface); font-weight: 600; }
+.langs ul { position: absolute; inset-inline-end: 0; z-index: 1; width: min(20rem, calc(100vw - 2.25rem)); margin: .5rem 0 0; padding: .5rem; list-style: none; display: grid; grid-template-columns: 1fr 1fr; background: var(--bg); border: 1px solid var(--line); border-radius: 1rem; }
+.langs li { margin: 0; }
+.langs li a { display: block; padding: .5rem .75rem; border-radius: .6rem; text-align: start; text-decoration: none; }
+.hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+nav { display: flex; flex-wrap: wrap; gap: .5rem; padding-top: 1.25rem; }
+nav a { padding: .45rem .9rem; border-radius: 99rem; border: 1px solid var(--line); color: var(--text); font-size: .9375rem; text-decoration: none; }
+nav a[aria-current] { background: var(--main); border-color: var(--main); color: var(--on-main); font-weight: 650; }
+.langs a[aria-current] { background: var(--surface); font-weight: 650; }
+main { padding-block: 1.5rem 4rem; }
+h1 { font-size: 2.125rem; line-height: 1.2; letter-spacing: -.02em; margin: .5rem 0 .25rem; }
+h2 { font-size: 1.3125rem; line-height: 1.35; margin: 2.25rem 0 .5rem; }
+h3 { font-size: 1.125rem; line-height: 1.4; margin: 1.75rem 0 .35rem; }
+p { margin: .5rem 0; }
+ul { margin: .5rem 0; padding-inline-start: 1.25rem; }
+li { margin: .45rem 0; }
+.soft, .data { color: var(--soft); }
+.data { margin-top: 3.5rem; font-size: .8125rem; }
+.lead { font-size: 1.125rem; margin-top: 1rem; }
+.path { font-weight: 650; }
+.mail { display: inline-block; margin: .5rem 0; padding: .7rem 1.25rem; border-radius: 99rem; background: var(--main); color: var(--on-main); font-weight: 700; text-decoration: none; }
+.cards { list-style: none; margin: 1.25rem 0; padding: 0; display: grid; gap: .625rem; }
+.cards li { margin: 0; }
+.cards a { display: block; padding: 1rem 1.25rem; border-radius: 1.125rem; background: var(--surface); color: var(--text); font-weight: 650; text-decoration: none; }
+.two { grid-template-columns: 1fr 1fr; }
+@media print { header details, nav { display: none; } }
